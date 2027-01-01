@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aaditya Sharma — Full-Stack Developer</title>
+<meta name="description" content="Aaditya Sharma is a Full-Stack Developer and B.Tech IT '28 at KIET, building fast, functional, beautifully crafted web experiences with React, Node.js, TypeScript and AWS. Open to remote & hybrid opportunities." />
+<meta property="og:title" content="Aaditya Sharma — Full-Stack Developer" />
+<meta property="og:description" content="Building web experiences that are fast, functional, and beautifully crafted. KIET IT '28 · AWS Certified · 600+ DSA problems." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/profile.jpg" />
+<meta name="theme-color" content="#060607" />
+<link rel="icon" href="assets/profile.jpg" type="image/jpeg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#060607;
+    --panel:#0d0e10;
+    --panel-2:#111214;
+    --line:rgba(255,255,255,.09);
+    --line-soft:rgba(255,255,255,.06);
+    --text:#f5f5f4;
+    --muted:rgba(245,245,244,.62);
+    --faint:rgba(245,245,244,.42);
+    --accent:#e9e9e9;
+    --accent-dim:rgba(255,255,255,.16);
+    --green:#3ddc84;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#060607}
+  a{color:inherit}
+  img{max-width:100%}
+
+  /* ambient glow behind hero */
+  .glow{
+    position:absolute;top:-320px;left:50%;transform:translateX(-50%);
+    width:820px;height:640px;pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(255,255,255,.14) 0%, rgba(255,255,255,.05) 42%, transparent 70%);
+    filter:blur(10px);
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(6,6,7,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  .wordmark{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+  .wordmark span{color:var(--accent)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.9rem;font-weight:500;color:var(--muted);text-decoration:none;transition:color .25s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    border:1px solid var(--line);border-radius:999px;padding:8px 18px !important;color:var(--text) !important;
+    transition:border-color .25s, background .25s !important;
+  }
+  .nav-cta:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;text-align:center;padding:150px 24px 84px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:9px 18px;background:rgba(255,255,255,.03);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,132,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.45)}70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
+  .avatar-zone{margin:0 auto 38px;position:relative;width:196px;height:196px}
+  .avatar-ring{
+    position:absolute;inset:-14px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .avatar-ring::after{
+    content:"";position:absolute;inset:-1px;border-radius:50%;
+    border:1px solid transparent;border-top-color:var(--accent);
+    animation:spin 7s linear infinite;opacity:.85;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar-halo{
+    position:absolute;inset:-42px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle, rgba(255,255,255,.22) 0%, transparent 65%);
+  }
+  .avatar{
+    width:196px;height:196px;border-radius:50%;object-fit:cover;object-position:center 22%;
+    display:block;border:none;
+    box-shadow:0 24px 60px rgba(0,0,0,.65);
+    background:#141518;
+  }
+  .avatar-badge{
+    position:absolute;right:-6px;bottom:10px;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:999px;
+    font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--text);
+    padding:7px 13px;box-shadow:0 10px 28px rgba(0,0,0,.5);white-space:nowrap;
+  }
+  .avatar-badge i{font-style:normal;color:var(--accent)}
+
+  .hero h1{
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;
+    font-size:clamp(3rem,9vw,6rem);line-height:1.05;letter-spacing:-.025em;font-weight:800;
+  }
+  .hero h1 .thin{color:var(--faint);font-weight:500}
+  .hero-role{
+    margin-top:18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.05rem,2.6vw,1.45rem);
+    color:var(--accent);font-weight:600;letter-spacing:.01em;
+  }
+  .hero-sub{max-width:620px;margin:20px auto 0;font-size:1.08rem;line-height:1.7;color:var(--muted)}
+  .hero-sub strong{color:var(--text);font-weight:600}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    font-size:.95rem;font-weight:600;border-radius:999px;padding:14px 28px;
+    transition:transform .25s, background .25s, border-color .25s, color .25s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--text);color:#060607;border:1px solid var(--text)}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#060607}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
+  .hero-meta{margin-top:26px;font-size:.85rem;color:var(--faint);letter-spacing:.04em}
+  .hero-meta b{color:var(--muted);font-weight:600}
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;
+  }
+  .stat{background:var(--panel);padding:30px 18px;text-align:center}
+  .stat .num{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+  .stat .num span{color:var(--accent)}
+  .stat .lbl{margin-top:6px;font-size:.78rem;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+
+  /* ---------- sections ---------- */
+  section{padding:104px 0 0}
+  .sec-head{margin-bottom:40px}
+  .sec-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .sec-head h2{
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:-.03em;
+    font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.12;max-width:640px;
+  }
+  .sec-head h2 .dim{color:var(--faint)}
+  .lead{font-size:1.12rem;line-height:1.75;color:var(--muted);max-width:760px}
+  .lead strong{color:var(--text);font-weight:600}
+  .lead + .lead{margin-top:18px}
+
+  /* arsenal */
+  .arsenal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:30px 28px;transition:border-color .3s, transform .3s, background .3s;
+  }
+  .card:hover{border-color:rgba(255,255,255,.18);transform:translateY(-3px);background:var(--panel-2)}
+  .card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.08rem;font-weight:600;margin-bottom:18px}
+  .card h3 span{color:var(--accent)}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;list-style:none}
+  .tags li{
+    font-size:.83rem;font-weight:500;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    transition:color .25s,border-color .25s;
+  }
+  .tags li:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+
+  /* journey */
+  .journey{display:flex;flex-direction:column}
+  .j-item{display:grid;grid-template-columns:190px 1fr;gap:36px;padding:36px 0;border-top:1px solid var(--line-soft)}
+  .j-item:first-child{border-top:none;padding-top:4px}
+  .j-when{font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:5px}
+  .j-item h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:-.02em}
+  .j-item h4{margin-top:5px;font-size:.98rem;font-weight:600;color:var(--accent)}
+  .j-item p{margin-top:12px;color:var(--muted);line-height:1.7;max-width:640px;font-size:1rem}
+  .j-item .mini-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+  .j-item .mini-tags li{font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+  /* projects */
+  .works{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .work{
+    display:flex;flex-direction:column;text-decoration:none;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:30px 30px 28px;min-height:196px;
+    transition:border-color .3s, transform .3s, background .3s;
+  }
+  .work:hover{border-color:rgba(255,255,255,.2);transform:translateY(-3px);background:var(--panel-2)}
+  .work-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .work-idx{font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--faint);letter-spacing:.1em}
+  .work-cat{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .work h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-top:16px}
+  .work p{margin-top:10px;color:var(--muted);line-height:1.65;font-size:.98rem;flex:1}
+  .work-foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .work-stack{font-size:.8rem;color:var(--faint);font-weight:500}
+  .work-link{font-size:.85rem;font-weight:600;color:var(--text);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .work:hover .work-link{color:var(--accent)}
+  .more-row{margin-top:18px;text-align:center}
+
+  /* credentials */
+  .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cred{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:28px;transition:border-color .3s,transform .3s}
+  .cred:hover{border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+  .cred .issuer{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .cred h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.12rem;font-weight:600;line-height:1.35;margin-top:12px}
+  .cred p{margin-top:9px;font-size:.88rem;color:var(--faint)}
+
+  /* coding strip */
+  .coding{
+    margin-top:18px;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);
+    padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .coding p{color:var(--muted);font-size:1rem;line-height:1.6;max-width:560px}
+  .coding p strong{color:var(--text)}
+
+  /* contact */
+  .contact-box{
+    border:1px solid var(--line-soft);border-radius:28px;background:linear-gradient(180deg,#101113,#0a0b0c);
+    padding:clamp(44px,7vw,76px) clamp(24px,6vw,72px);text-align:center;position:relative;overflow:hidden;
+  }
+  .contact-box::before{
+    content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);
+    width:560px;height:360px;pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(255,255,255,.16), transparent 70%);
+  }
+  .contact-box h2{
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:-.03em;
+    font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;position:relative;
+  }
+  .contact-box p{margin:20px auto 0;max-width:520px;color:var(--muted);line-height:1.7;font-size:1.05rem;position:relative}
+  .contact-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px;position:relative}
+  .contact-meta{margin-top:28px;font-size:.85rem;color:var(--faint);position:relative}
+
+  footer{border-top:1px solid var(--line-soft);margin-top:104px;padding:34px 0 44px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .foot p{font-size:.82rem;color:var(--faint);letter-spacing:.06em}
+  .foot-links{display:flex;gap:24px}
+  .foot-links a{font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s}
+  .foot-links a:hover{color:var(--text)}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1), filter 1s cubic-bezier(.22,1,.36,1);will-change:opacity,transform,filter}
+  .reveal.in{opacity:1;transform:none;filter:blur(0)}
+  .hero .reveal{transition-delay:var(--d,0s)}
+  .load .reveal{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+
+
+
+  /* subtle living background: faint drifting light + grid + grain */
+  .bg-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#060607}
+  .bg-glow-a,.bg-glow-b{position:absolute;border-radius:50%;will-change:transform;pointer-events:none}
+  .bg-glow-a{width:760px;height:560px;top:-220px;left:18%;background:radial-gradient(ellipse at center, rgba(255,255,255,.055) 0%, transparent 68%);animation:bgDriftA 26s ease-in-out infinite alternate}
+  .bg-glow-b{width:680px;height:520px;bottom:-240px;right:8%;background:radial-gradient(ellipse at center, rgba(255,255,255,.04) 0%, transparent 68%);animation:bgDriftB 32s ease-in-out infinite alternate}
+  @keyframes bgDriftA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(90px,60px,0) scale(1.12)}}
+  @keyframes bgDriftB{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(-80px,-50px,0) scale(.96)}}
+  .bg-grid{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%, #000 0%, transparent 78%);
+            mask-image:radial-gradient(ellipse 90% 62% at 50% 0%, #000 0%, transparent 78%)}
+  .bg-noise{position:absolute;inset:0;pointer-events:none;opacity:.032;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+  .bg-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.42) 100%)}
+  /* gentle float for the portrait (very subtle) */
+  .avatar-zone{animation:avatarFloat 7s ease-in-out infinite alternate;will-change:transform}
+  @keyframes avatarFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+  /* flowing cursor trail (pointer devices only) */
+  #cursorGlow,#cursorRing,#cursorDot{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;display:none}
+  #cursorGlow{width:340px;height:340px;background:radial-gradient(circle, rgba(255,255,255,.07) 0%, transparent 65%);transform:translate(-50%,-50%)}
+  #cursorRing{width:34px;height:34px;border:1px solid rgba(255,255,255,.45);transform:translate(-50%,-50%);transition:width .35s ease,height .35s ease,border-color .35s ease,background .35s ease}
+  #cursorDot{width:6px;height:6px;background:#fff;transform:translate(-50%,-50%)}
+  #cursorRing.grow{width:56px;height:56px;border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.06)}
+  @media (pointer:fine){ #cursorGlow,#cursorRing,#cursorDot{display:block} }
+  @media (prefers-reduced-motion: reduce){ #cursorGlow,#cursorRing,#cursorDot{display:none !important} .bg-glow-a,.bg-glow-b,.avatar-zone{animation:none !important} .reveal{filter:none} }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  @media (max-width:860px){
+    .eyebrow{white-space:nowrap;font-size:.62rem;letter-spacing:.16em;padding:8px 14px}
+    .arsenal{grid-template-columns:1fr}
+    .creds{grid-template-columns:1fr}
+    .works{grid-template-columns:1fr}
+    .j-item{grid-template-columns:1fr;gap:10px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav-links a:not(.nav-cta){display:none}
+    .hero{padding-top:138px}
+    section{padding-top:76px}
+    .avatar-zone{width:168px;height:168px}
+    .avatar{width:168px;height:168px}
+  }
+</style>
+</head>
+<body>
+<div class="bg-scene" aria-hidden="true"><div class="bg-glow-a"></div><div class="bg-glow-b"></div><div class="bg-grid"></div><div class="bg-noise"></div><div class="bg-vignette"></div></div>
+
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a class="wordmark" href="#top">AS<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#work">Work</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="avatar-zone reveal" style="--d:.15s">
+        <img class="avatar" src="assets/profile.jpg" alt="Aaditya Sharma" width="196" height="196"
+             onerror="this.onerror=null;this.src='assets/profile-fallback.jpg';" />
+      </div>
+
+      <h1 class="reveal" style="--d:.25s">Aaditya<br /><span class="thin">Sharma</span></h1>
+      <p class="hero-role reveal" style="--d:.35s">Full-Stack Developer</p>
+      <p class="hero-sub reveal" style="--d:.45s">
+        Building web experiences that are <strong>fast, functional, and beautifully crafted</strong> —
+        from real-time collaborative tools to AI-powered products, end to end.
+      </p>
+      <div class="hero-ctas reveal" style="--d:.55s">
+        <a class="btn btn-primary" href="#work">View my work</a>
+        <a class="btn btn-ghost" href="https://github.com/Aadityasharma1-programmer" target="_blank" rel="noopener">GitHub profile</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/aaditya-sharma-73776b391/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="hero-meta reveal" style="--d:.65s">Meerut / Ghaziabad, India &nbsp;·&nbsp; <b>Open to Remote &amp; Hybrid</b></p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats reveal" aria-label="Highlights">
+      <div class="stat"><div class="num">19</div><div class="lbl">GitHub repositories</div></div>
+      <div class="stat"><div class="num">600<span>+</span></div><div class="lbl">DSA problems solved</div></div>
+      <div class="stat"><div class="num">935</div><div class="lbl">LinkedIn followers</div></div>
+      <div class="stat"><div class="num">AWS</div><div class="lbl">Certified Cloud Practitioner</div></div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">About</p>
+        <h2>Code is my craft,<br /><span class="dim">the web is my canvas.</span></h2>
+      </div>
+      <p class="lead reveal">
+        I&rsquo;m <strong>Aaditya Sharma</strong> — a B.Tech Information Technology student at
+        <strong>KIET Group of Institutions (IT &rsquo;28)</strong> and a Full-Stack Developer who loves building
+        clean, responsive web applications from scratch. From crafting pixel-perfect front-ends to designing
+        robust back-end systems, I enjoy the full spectrum of web development.
+      </p>
+      <p class="lead reveal">
+        My work ranges from a real-time collaborative code workspace and a live cricket match centre to
+        AI-powered recruitment tools and IoT dashboards. Beyond personal projects, I contribute to
+        <strong>open source</strong> — especially on backend-related issues — and sharpen my problem-solving
+        through competitive programming, with <strong>600+ DSA problems</strong> solved across LeetCode,
+        Codeforces and CodeChef. I&rsquo;m continuously exploring LLMs, agentic AI and cloud-native development,
+        always looking for the next challenge to sink my teeth into.
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Technical Arsenal</p>
+        <h2>What I work with</h2>
+      </div>
+      <div class="arsenal">
+        <div class="card reveal">
+          <h3>Frontend <span>/</span> Mobile</h3>
+          <ul class="tags">
+            <li>React</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li>
+            <li>React Native</li><li>HTML5</li><li>CSS3</li><li>Responsive Design</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Backend <span>/</span> Cloud &amp; AI</h3>
+          <ul class="tags">
+            <li>Node.js</li><li>Express.js</li><li>Python</li><li>C++</li>
+            <li>MongoDB</li><li>MySQL / SQL</li><li>AWS</li><li>REST APIs</li>
+            <li>WebSockets</li><li>LLMs &amp; Agentic AI</li><li>Docker</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Tools <span>/</span> Others</h3>
+          <ul class="tags">
+            <li>Git</li><li>GitHub</li><li>VS Code</li><li>Figma</li>
+            <li>Open Source</li><li>DSA &amp; CP</li><li>IoT</li><li>MCP Servers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Professional Journey</p>
+        <h2>Education &amp; credentials</h2>
+      </div>
+      <div class="journey">
+        <article class="j-item reveal">
+          <p class="j-when">2024 — 2028</p>
+          <div>
+            <h3>KIET Group of Institutions</h3>
+            <h4>B.Tech, Information Technology — IT &rsquo;28</h4>
+            <p>Focused on Full-Stack Development, Backend Engineering and AI-powered applications — designing end-to-end solutions with React, Node.js, Express, MongoDB, Python and AWS, while exploring LLMs, agentic AI and cloud-native development.</p>
+            <ul class="mini-tags"><li>Full-Stack</li><li>Backend</li><li>AI Applications</li><li>Open Source</li></ul>
+          </div>
+        </article>
+        <article class="j-item reveal">
+          <p class="j-when">Nov 2025</p>
+          <div>
+            <h3>Amazon Web Services</h3>
+            <h4>AWS Certified Cloud Practitioner</h4>
+            <p>Certified foundational cloud knowledge across AWS services, architecture, security and pricing — the cloud layer under my backend work.</p>
+            <ul class="mini-tags"><li>AWS</li><li>Cloud</li><li>Verified on Credly</li></ul>
+          </div>
+        </article>
+        <article class="j-item reveal">
+          <p class="j-when">2023 — 2024</p>
+          <div>
+            <h3>Meerut City Public School</h3>
+            <h4>Higher Secondary — 92%</h4>
+            <p>Completed higher secondary education with 92%, following secondary schooling at 94.2%.</p>
+            <ul class="mini-tags"><li>92%</li><li>Higher Secondary</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Selected Works</p>
+        <h2>Things I&rsquo;ve built</h2>
+      </div>
+      <div class="works">
+        <a class="work reveal" href="https://github.com/Aadityasharma1-programmer/CodeFusion-MultiUser-IDE" target="_blank" rel="noopener">
+          <div class="work-top"><span class="work-idx">01</span><span class="work-cat">Real-time Collaboration</span></div>
+          <h3>CodeFusion</h3>
+          <p>A real-time collaborative workspace for modern developers — multiplayer code editing, an integrated sandboxed runtime, Git timeline visualization and an autonomous AI companion in one cohesive interface.</p>
+          <div class="work-foot"><span class="work-stack">JavaScript · WebSockets · AI</span><span class="work-link">View on GitHub →</span></div>
+        </a>
+        <a class="work reveal" href="https://github.com/Aadityasharma1-programmer/krikbuzz" target="_blank" rel="noopener">
+          <div class="work-top"><span class="work-idx">02</span><span class="work-cat">Live Sports / AI</span></div>
+          <h3>Krikbuzz Live</h3>
+          <p>A full-stack, real-time cricket match centre with sub-second WebSocket delivery, synchronous missed-ball replay and over-wise predictions — live data that feels alive.</p>
+          <div class="work-foot"><span class="work-stack">TypeScript · WebSockets</span><span class="work-link">View on GitHub →</span></div>
+        </a>
+        <a class="work reveal" href="https://github.com/Aadityasharma1-programmer/hiresense" target="_blank" rel="noopener">
+          <div class="work-top"><span class="work-idx">03</span><span class="work-cat">AI / Recruitment</span></div>
+          <h3>HireSense AI</h3>
+          <p>An explainable recruitment and job-seeker workspace — AI-assisted matching with the reasoning surfaced, so decisions stay transparent for both sides.</p>
+          <div class="work-foot"><span class="work-stack">TypeScript · AI</span><span class="work-link">View on GitHub →</span></div>
+        </a>
+        <a class="work reveal" href="https://github.com/Aadityasharma1-programmer/Wifi_Radar" target="_blank" rel="noopener">
+          <div class="work-top"><span class="work-idx">04</span><span class="work-cat">IoT / Research</span></div>
+          <h3>Wi-Fi Radar</h3>
+          <p>A privacy-conscious human presence and activity detection system that uses Wi-Fi Channel State Information (CSI) instead of cameras — sensing without watching.</p>
+          <div class="work-foot"><span class="work-stack">Python · CSI · IoT</span><span class="work-link">View on GitHub →</span></div>
+        </a>
+        <a class="work reveal" href="https://github.com/Aadityasharma1-programmer/github_mcp_server" target="_blank" rel="noopener">
+          <div class="work-top"><span class="work-idx">05</span><span class="work-cat">Developer Tools</span></div>
+          <h3>GitHub MCP Server</h3>
+          <p>An MCP (Model Context Protocol) server and interactive client for inspecting GitHub repositories, running static code analysis and indexing codebases for AI tools.</p>
+          <div class="work-foot"><span class="work-stack">Python · MCP · Static Analysis</span><span class="work-link">View on GitHub →</span></div>
+        </a>
+        <a class="work reveal" href="https://github.com/Aadityasharma1-programmer/SensorNet" target="_blank" rel="noopener">
+          <div class="work-top"><span class="work-idx">06</span><span class="work-cat">IoT Dashboard</span></div>
+          <h3>SensorNet</h3>
+          <p>A premium, real-time IoT dashboard for monitoring factory-floor sensors — environmental metrics streamed into a clean, glanceable view.</p>
+          <div class="work-foot"><span class="work-stack">JavaScript · Real-time Data</span><span class="work-link">View on GitHub →</span></div>
+        </a>
+      </div>
+      <div class="more-row reveal">
+        <a class="btn btn-ghost" href="https://github.com/Aadityasharma1-programmer?tab=repositories" target="_blank" rel="noopener">More on GitHub — 19 repositories →</a>
+      </div>
+
+      <div class="coding reveal">
+        <p><strong>Coding performance.</strong> 600+ DSA problems solved across LeetCode, Codeforces and CodeChef — competitive programming that sharpens algorithmic thinking and interview readiness every week.</p>
+        <a class="btn btn-ghost" href="https://github.com/Aadityasharma1-programmer/Leetcode_problems" target="_blank" rel="noopener">LeetCode solutions →</a>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Certifications</p>
+        <h2>Always learning</h2>
+      </div>
+      <div class="creds">
+        <div class="cred reveal">
+          <p class="issuer">Amazon Web Services</p>
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p>Nov 2025 · Verified on Credly</p>
+        </div>
+        <div class="cred reveal">
+          <p class="issuer">Cisco</p>
+          <h3>Network Technician Career Path</h3>
+          <p>2026 · Verified on Credly</p>
+        </div>
+        <div class="cred reveal">
+          <p class="issuer">IBM · Cisco · Hackingly</p>
+          <h3>Quantum Algorithms, Data Science &amp; AI Academy</h3>
+          <p>Fundamentals of Quantum Algorithms · Data Science Essentials with Python · AMD AI Academy</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-box reveal">
+        <h2>Let&rsquo;s build<br />something amazing.</h2>
+        <p>Whether you have a project idea, want to collaborate, or just want to connect — I&rsquo;m always up for a conversation.</p>
+        <div class="contact-ctas">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/aaditya-sharma-73776b391/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/Aadityasharma1-programmer" target="_blank" rel="noopener">Follow on GitHub</a>
+        </div>
+        <p class="contact-meta">Meerut / Ghaziabad, UP, India · Open to Remote &amp; Hybrid</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2027 AADITYA SHARMA</p>
+    <div class="foot-links">
+      <a href="https://github.com/Aadityasharma1-programmer" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/aaditya-sharma-73776b391/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div id="cursorGlow" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"></div>
+<div id="cursorDot" aria-hidden="true"></div>
+<script>
+  // Hero elements animate in on load; the rest reveal on scroll.
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.hero .reveal').forEach(function (el) {
+      requestAnimationFrame(function () { el.classList.add('in'); });
+    });
+    var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 }) : null;
+    document.querySelectorAll('section .reveal, .stats.reveal').forEach(function (el) {
+      if (io) io.observe(el); else el.classList.add('in');
+    });
+  });
+
+
+  // Stagger sibling reveals by a few ms for a calm cascading feel.
+  document.querySelectorAll('.works .reveal, .arsenal .reveal, .creds .reveal, .journey .reveal').forEach(function (el, i) {
+    el.style.transitionDelay = ((i % 3) * 90) + 'ms';
+  });
+  // Smooth flowing cursor: dot follows fast, ring + glow trail behind with easing.
+  (function () {
+    if (!window.matchMedia('(pointer:fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var dot = document.getElementById('cursorDot');
+    var ring = document.getElementById('cursorRing');
+    var glow = document.getElementById('cursorGlow');
+    if (!dot || !ring || !glow) return;
+    var mx = innerWidth / 2, my = innerHeight / 2;
+    var rx = mx, ry = my, gx = mx, gy = my;
+    document.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + (mx - 3) + 'px,' + (my - 3) + 'px)';
+      var t = e.target;
+      var hot = t && t.closest && t.closest('a,button,.card,.work,.cred,.tags li');
+      ring.classList.toggle('grow', !!hot);
+    }, { passive: true });
+    (function loop() {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      gx += (mx - gx) * 0.07; gy += (my - gy) * 0.07;
+      ring.style.transform = 'translate(' + (rx - ring.offsetWidth / 2) + 'px,' + (ry - ring.offsetHeight / 2) + 'px)';
+      glow.style.transform = 'translate(' + (gx - 170) + 'px,' + (gy - 170) + 'px)';
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  // Very subtle hero parallax on scroll (desktop, motion-safe only).
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hero = document.querySelector('.hero');
+    var glow = document.querySelector('.glow');
+    if (!hero) return;
+    var ticking = false;
+    function update() {
+      var y = window.scrollY || 0;
+      if (y < 900) {
+        hero.style.transform = 'translateY(' + (y * 0.06) + 'px)';
+        hero.style.opacity = String(Math.max(0, 1 - y / 1100));
+        if (glow) glow.style.transform = 'translateX(-50%) translateY(' + (y * 0.12) + 'px)';
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
